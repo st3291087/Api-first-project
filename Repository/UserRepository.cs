@@ -38,6 +38,7 @@ namespace Repository
 
         public async Task<User> Post(UserloginDTO UserloginDTO)
         {
+            //Why does the password compare with itself? It should compare user.Password with UserloginDTO.Password
             return await _dbContext.Users.Where(user => user.Email == UserloginDTO.Email && UserloginDTO.Password == UserloginDTO.Password).FirstOrDefaultAsync();
             
 

@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Entity.Models;
 
+//The assignment asks the DbContext to be in the Repositories project
 public partial class Project_APIContext : DbContext
 {
     public Project_APIContext()

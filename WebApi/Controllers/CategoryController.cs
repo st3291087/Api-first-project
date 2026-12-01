@@ -29,6 +29,7 @@ namespace WebApi.Controllers
 
             if (category != null)
             {
+                //In C#, local variables are written in camelCase: categoryDTO
                 IEnumerable<CategoryDTO> CategoryDTO = _mapper.Map<IEnumerable<Category>, IEnumerable<CategoryDTO>>(category);
 
                 return Ok(CategoryDTO);

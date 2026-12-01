@@ -20,6 +20,7 @@ namespace WebApi.Controllers
       
 
         [HttpPost("ValidPass")]
+        //The assignment asks all functions to use async/await: make this method async and return Task<IActionResult>
         public IActionResult Post([FromBody] string pass)
         {
             return Ok(passService.Post(pass));
