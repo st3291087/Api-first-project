@@ -86,6 +86,7 @@ namespace WebApi.Controllers
         {
 
             int strenghOfPassword = passService.Post(userToUpdate.Password);
+            //The assignment asks to keep the password strength parameter in appsettings and read it with IConfiguration, not to write it in the code
             if (strenghOfPassword < 3)
                 return BadRequest();
             User user = _mapper.Map<UserDTORequest, User>(userToUpdate);

@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Repository
 {
+    //The assignment asks the product search to page with Skip and Take and return the total count with CountAsync (your commented code was going in that direction)
     public class ProductRepository : IProductRepository
     {
         Project_APIContext _dbContext;

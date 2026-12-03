@@ -3,8 +3,10 @@
 using System;
 using System.Collections.Generic;
 
+//The assignment asks the entity's namespace to be exactly the Entities project's namespace (Entity), with no extra segments
 namespace Entity.Models;
 
+//Why is this class declared in two files? Entity/Models/Category.cs also declares Category with an Id, which breaks the build
 public partial class Category
 {
     public int Id { get; set; }

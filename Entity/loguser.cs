@@ -5,6 +5,7 @@ using System.Text;
 
 namespace Entity
 {
+    //In C#, types are written in PascalCase: LogUser (and name the file LogUser.cs)
     public class loguser
     {
       
