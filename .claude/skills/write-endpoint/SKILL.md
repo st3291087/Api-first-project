@@ -170,7 +170,11 @@ builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 If `WebApi/wwwroot/*.js` (`Home.js`, `UserDetails.js`) calls this route, update the `fetch` URL, the method, the body field names and the status handling in the same change. Check `response.ok` before reading the body.
 
-## 10. Verify
+## 10. Tests
+
+Add tests for every new or changed function, following `.claude/rules/testing.md`: unit and integration tests for repository functions, and unit tests for the other layers. Run `dotnet test Tests/Tests.csproj`.
+
+## 11. Verify
 
 A missing DI registration or AutoMapper map compiles and fails only at runtime, so a successful build is not enough. Call the endpoint.
 
@@ -197,4 +201,5 @@ If this fixed an entry in the "Existing code that differs" section of `.claude/r
 - [ ] Errors are `ProblemDetails`, not plain strings
 - [ ] Interface, class, AutoMapper map (nested ones too) and DI registration added for every new piece
 - [ ] Frontend updated if the route or response changed
+- [ ] Tests added per `testing.md` (repository: unit + integration; other layers: unit) and `dotnet test` passes
 - [ ] Build passes with no new warnings; the endpoint was called; untested paths are reported
