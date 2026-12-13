@@ -32,10 +32,7 @@ namespace WebApi.Controllers
         {
 
             IEnumerable<Product> products = await productService.Get(name, desc, minPrice, maxPrice, categoryIds);
-            IEnumerable<ProductDTO> ProductDTO = _mapper.Map<IEnumerable<Product>, IEnumerable<ProductDTO>>(products);
-
-
-            return products == null ? NoContent() : Ok(ProductDTO);
+            return Ok(_mapper.Map<IEnumerable<Product>, IEnumerable<ProductDTO>>(products));
 
         }
 

@@ -9,6 +9,6 @@ namespace Repository
         Task<User> Get(int id);
         Task<User> Post(UserloginDTO UserloginDTO);
         Task<User> Post(User user);
-        Task Put(int id, User userToUpdate);
+        Task<bool> Put(int id, User userToUpdate);
     }
 }

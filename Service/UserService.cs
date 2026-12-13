@@ -36,9 +36,9 @@ namespace Service
         {
             return await userRepository.Post(UserloginDTO);
         }
-        public async Task Put(int id, User userToUpdate)
+        public async Task<bool> Put(int id, User userToUpdate)
         {
-            await userRepository.Put(id, userToUpdate);
+            return await userRepository.Put(id, userToUpdate);
         }
     }
 }

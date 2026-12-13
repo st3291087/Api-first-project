@@ -47,11 +47,16 @@ namespace Repository
             
 
         }
-        public async Task Put(int id, User userToUpdate)
+        public async Task<bool> Put(int id, User userToUpdate)
         {
+            User? existingUser = await _dbContext.Users.FindAsync(id);
+            if (existingUser == null)
+                return false;
+
             userToUpdate.Id = id;
-            _dbContext.Users.Update(userToUpdate);
+            _dbContext.Entry(existingUser).CurrentValues.SetValues(userToUpdate);
             await _dbContext.SaveChangesAsync();
+            return true;
         }
 
     }

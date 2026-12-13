@@ -85,27 +85,34 @@ namespace WebApi.Controllers
         }
 
         [HttpPost("login")]
-        public async Task<ActionResult<User>> Post([FromBody] UserloginDTO UserloginDTO)
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult<UserDTOResponse>> Post([FromBody] UserloginDTO UserloginDTO)
         {
-            User user =await userService.Post(UserloginDTO);
-            UserDTOResponse UserDTOResponse=_mapper.Map<User, UserDTOResponse>(user);
-            if (user != null)
-                return Ok(UserDTOResponse);
-            else return NotFound();
+            User user = await userService.Post(UserloginDTO);
+            if (user == null)
+                return Unauthorized();
+
+            return Ok(_mapper.Map<User, UserDTOResponse>(user));
         }
 
         // PUT api/<UsersController>/5
-        [HttpPut("{id}")]
+        [HttpPut("{id:int}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult> Put(int id, [FromBody] UserDTORequest userToUpdate)
         {
+            int strengthOfPassword = passService.Post(userToUpdate.Password);
+            if (strengthOfPassword < configuration.GetValue<int>("PasswordString", 3))
+                return BadRequest("not a strong password");
 
-            int strenghOfPassword = passService.Post(userToUpdate.Password);
-            if (strenghOfPassword < 3)
-                return BadRequest();
             User user = _mapper.Map<UserDTORequest, User>(userToUpdate);
+            bool updated = await userService.Put(id, user);
+            if (!updated)
+                return NotFound();
 
-            await userService.Put(id, user);
-            return Ok();
+            return NoContent();
         }
 
    
