@@ -35,7 +35,7 @@ namespace WebApi.Controllers
             IEnumerable<ProductDTO> ProductDTO = _mapper.Map<IEnumerable<Product>, IEnumerable<ProductDTO>>(products);
 
 
-            return products == null ? NoContent() : Ok(products);
+            return products == null ? NoContent() : Ok(ProductDTO);
 
         }
 

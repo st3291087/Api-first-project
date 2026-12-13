@@ -12,7 +12,6 @@ public sealed class UserMappingProfile : Profile
         CreateMap<User, UserDTOResponse>();
 
         CreateMap<UserDTORequest, User>();
-        CreateMap<Product, ProductDTO>();
         CreateMap<Category, CategoryDTO>();
 
         CreateMap<OrderItem, OrderItemDTO>().ReverseMap();
@@ -21,13 +20,10 @@ public sealed class UserMappingProfile : Profile
         CreateMap<Order, OrderResDTO>();
         CreateMap<OrderReqDTO,Order>();
 
+CreateMap<Product, ProductDTO>()
+    .ForCtorParam(nameof(ProductDTO.CategoryName),
+                  opt => opt.MapFrom(src => src.Category.CategoryName));
 
 
-
-
-        //        .ForCtorParam(
-        //            nameof(UserDTORequet.FullName),
-        //            options => options.MapFrom(user => $"{user.FirstName} {user.LastName}"));
-        //
     }
 }

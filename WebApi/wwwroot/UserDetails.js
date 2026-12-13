@@ -3,44 +3,41 @@ const title = document.querySelector(".title")
 const changedatail = document.querySelector(".changedatail")
 
 
-const user = sessionStorage.getItem("currentUser")
-const use_name = JSON.parse(user).name
-const use_lname = JSON.parse(user).last_name
-const use_email = JSON.parse(user).email
-const use_password = JSON.parse(user).password
-const id = JSON.parse(user).id
+// the server returns: { id, firstName, lastName, email } (no password)
+const currentUser = JSON.parse(sessionStorage.getItem("currentUser"))
+const use_name = currentUser.firstName
+const use_lname = currentUser.lastName
+const use_email = currentUser.email
+const id = currentUser.id
 title.textContent = "Hi   " + use_name
 
 
 const changedatails = () => {
     changedatail.style.display = "block"
-    const name3 = document.querySelector("#firstName")
-    const last_name3 = document.querySelector("#lastName")
-    const email3 = document.querySelector("#email")
-    const password3 = document.querySelector("#password")
-
-
-    name3.value = use_name
-    last_name3.value = use_lname
-    email3.value = use_email
-    password3.value = use_password
-
-    
+    document.querySelector("#name").value = use_name
+    document.querySelector("#last_name").value = use_lname
+    document.querySelector("#email").value = use_email
+    // the password is not returned from the server - the user must type it again
+    document.querySelector("#password").value = ""
 }
 const Put = async () => {
-  
-    const name = document.querySelector("#firstName").value
-    const last_name = document.querySelector("#lastName").value
-    const email = document.querySelector("#email").value
-    const password = document.querySelector("#password").value
-    const user = {
-        id:id,
-        name,
-        last_name,
-        email,
-        password
-      
 
+    const FirstName = document.querySelector("#name").value
+    const LastName = document.querySelector("#last_name").value
+    const Email = document.querySelector("#email").value
+    const Password = document.querySelector("#password").value
+
+    if (!Password) {
+        alert("please enter your password")
+        return
+    }
+
+    // field names must match UserDTORequest on the server
+    const user = {
+        FirstName,
+        LastName,
+        Email,
+        Password
     }
     try {
         const response = await fetch(`api/Users/${id}`, {
@@ -53,7 +50,9 @@ const Put = async () => {
         });
       
         if (response.ok) {
-
+            // keep the saved user up to date
+            sessionStorage.setItem("currentUser", JSON.stringify({ id, firstName: FirstName, lastName: LastName, email: Email }))
+            title.textContent = "Hi   " + FirstName
             alert("you changes are succside")
 
         }
@@ -75,7 +74,7 @@ const Put = async () => {
      //const progress = document.querySelector("#prog")
 
      try {
-         const response = await fetch('api/Pass', {
+         const response = await fetch('api/Pass/ValidPass', {
              method: 'POST',
              headers: {
 

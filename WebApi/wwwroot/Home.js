@@ -89,16 +89,9 @@ async function Login() {
 const ValidPass = async () => {
 
     const password = document.querySelector("#password").value;
-    //const progress = document.querySelector("#prog")
-    //const user = {
-    //    name,
-    //    last_name,
-    //    email,
-    //    password
-
-    //}
+    
     try {
-        const response = await fetch('api/Pass', {
+        const response = await fetch('api/Pass/ValidPass', {
             method: 'POST',
             headers: {
 

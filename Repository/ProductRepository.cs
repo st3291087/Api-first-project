@@ -23,7 +23,9 @@ namespace Repository
             && ((minPrice == null) ? (true) : (Product.Price >= minPrice))
             && ((maxPrice == null) ? (true) : (Product.Price <= maxPrice))
             && ((categoryIds.Length == 0) ? (true) : (categoryIds.Contains(Product.CategoryId))))
-                .OrderBy(Product => Product.Price).ToListAsync();
+               .OrderBy(Product => Product.Price)
+               .Include(Product => Product.Category)
+               .ToListAsync();;
 
             //List<Product> products = await query.Skip((positon - 1) * skip)
             //    .Take(skip).Include(product => product.Category).ToListAsync();

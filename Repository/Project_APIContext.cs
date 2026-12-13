@@ -42,7 +42,6 @@ public partial class Project_APIContext : DbContext
         modelBuilder.Entity<Order>(entity =>
         {
             entity.Property(e => e.Id)
-                .ValueGeneratedNever()
                 .HasColumnName("ID");
             entity.Property(e => e.OrderDate).HasColumnType("datetime");
             entity.Property(e => e.UserId).HasColumnName("UserID");
@@ -56,7 +55,6 @@ public partial class Project_APIContext : DbContext
         modelBuilder.Entity<OrderItem>(entity =>
         {
             entity.Property(e => e.OrderItemId)
-                .ValueGeneratedNever()
                 .HasColumnName("OrderItemID");
             entity.Property(e => e.OrderId).HasColumnName("OrderID");
             entity.Property(e => e.ProductId).HasColumnName("ProductID");

@@ -37,7 +37,19 @@ namespace WebApi.Controllers
        
 
         [HttpGet]
-       
+        public async Task<ActionResult<IEnumerable<UserDTOResponse>>> Get()
+        {
+            IEnumerable<User> user = await userService.Get();
+
+            if (user != null)
+            {
+                IEnumerable<UserDTOResponse> userDTOResponse = _mapper.Map<IEnumerable<User>, IEnumerable<UserDTOResponse>>(user);
+
+                return Ok(userDTOResponse);
+            }
+            else return NotFound();
+        }
+    
 
         // GET api/<UsersController>/5
         [HttpGet("{id}")]
@@ -58,14 +70,16 @@ namespace WebApi.Controllers
         [HttpPost]
         public async Task<ActionResult<UserDTORequest>> Post([FromBody] UserDTORequest userDTORequest)
         {
-            logger.LogInformation($"new user singing-\n his name: {userDTORequest.FirstName} {userDTORequest.LastName}, his email: {userDTORequest.Email}, his password: {userDTORequest.Password}");
+            logger.LogInformation($"new user singing-\n his name: {userDTORequest.FirstName} {userDTORequest.LastName}, his email: {userDTORequest.Email}");
             int StrengthOfPassword = passService.Post(userDTORequest.Password);
             if (StrengthOfPassword < configuration.GetValue<int>("PasswordString", 3))
                 return BadRequest("not a strong password");
-            User user = _mapper.Map<UserDTORequest,User>(userDTORequest);
-            UserDTOResponse userDTOResponse = _mapper.Map<User, UserDTOResponse>(user);
+       
+            User user = _mapper.Map<UserDTORequest, User>(userDTORequest);
+            User createdUser = await userService.Post(user);
+            UserDTOResponse userDTOResponse = _mapper.Map<User, UserDTOResponse>(createdUser);
 
-            await userService.Post(user);
+
 
             return CreatedAtAction(nameof(Get), new {id= userDTOResponse.id}, userDTOResponse);
         }
@@ -77,7 +91,7 @@ namespace WebApi.Controllers
             UserDTOResponse UserDTOResponse=_mapper.Map<User, UserDTOResponse>(user);
             if (user != null)
                 return Ok(UserDTOResponse);
-            else return NoContent();
+            else return NotFound();
         }
 
         // PUT api/<UsersController>/5

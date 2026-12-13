@@ -6,6 +6,7 @@ using System.Text;
 
 namespace Repository
 {
+
     public class OredeRepository : IOredeRepository
     {
         Project_APIContext _dbContext;
@@ -21,7 +22,9 @@ namespace Repository
         }
         public async Task<Order> Get(int OrderId)
         {
-            return await _dbContext.Orders.FindAsync(OrderId);
+            return await _dbContext.Orders
+                .Include(o => o.OrderItems)
+                .FirstOrDefaultAsync(o => o.Id == OrderId);
         }
     }
 }

@@ -22,6 +22,11 @@ namespace Repository
         //{
         //    return _dbContext;
         //}
+        public async Task<IEnumerable<User>> Get()
+        {
+
+            return await _dbContext.Users.ToListAsync();
+        }
 
         public async Task<User> Get(int id)
         {
@@ -38,7 +43,7 @@ namespace Repository
 
         public async Task<User> Post(UserloginDTO UserloginDTO)
         {
-            return await _dbContext.Users.Where(user => user.Email == UserloginDTO.Email && UserloginDTO.Password == UserloginDTO.Password).FirstOrDefaultAsync();
+            return await _dbContext.Users.Where(user => user.Email == UserloginDTO.Email && user.Password == UserloginDTO.Password).FirstOrDefaultAsync();
             
 
         }

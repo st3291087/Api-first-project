@@ -5,6 +5,7 @@ namespace Repository
 {
     public interface IUserRepository
     {
+        Task<IEnumerable<User>> Get();
         Task<User> Get(int id);
         Task<User> Post(UserloginDTO UserloginDTO);
         Task<User> Post(User user);

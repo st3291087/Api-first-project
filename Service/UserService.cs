@@ -16,6 +16,12 @@ namespace Service
         {
             this.userRepository = userRepository;
         }
+        public async Task<IEnumerable<User>> Get()
+        {
+
+            return await userRepository.Get();
+        }
+
         public async Task<User> Get(int id)
         {
 
