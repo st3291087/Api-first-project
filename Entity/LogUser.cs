@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Entity
 {
-    public class loguser
+    public class LogUser
     {
       
 
