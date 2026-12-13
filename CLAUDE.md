@@ -13,7 +13,16 @@ dotnet build WebApi.slnx                 # build all projects
 dotnet run --project WebApi              # run (launch profiles: http, https, IIS Express)
 ```
 
-- There are no test projects and no linter configured.
+- Tests (xUnit + Moq, project `Tests/`):
+  ```bash
+  dotnet test Tests/Tests.csproj                                   # all tests
+  dotnet test Tests/Tests.csproj --filter "Category!=Integration"  # unit only
+  dotnet test Tests/Tests.csproj --filter "Category=Integration"   # integration only (needs SQL Server LocalDB)
+  dotnet test Tests/Tests.csproj --filter "FullyQualifiedName~UsersControllerTests.Put_UnknownUser_ReturnsNotFound"  # one test
+  ```
+  - `Tests/Unit/<Layer>/` has one test class per source file. Repositories use the EF Core InMemory provider (`Helpers/InMemoryContextFactory`), and services and controllers mock their dependencies with Moq. Controllers use the real AutoMapper profile (`Helpers/MapperFactory`).
+  - `Tests/Integration/Repositories/` runs the repositories against a temporary LocalDB database per test class (`LocalDbFixture`), with each test inside a rolled-back transaction. The InMemory provider compares strings case-sensitively, unlike SQL Server, so case-sensitivity and SQL translation belong in integration tests.
+- No linter is configured.
 - When the app is running from Visual Studio / IIS Express, `WebApi/bin` is locked and `dotnet build` fails with MSB3027 copy errors. To check that the code compiles, build to another folder: `dotnet build WebApi/WebApi.csproj -o <some-temp-dir>`.
 - Swagger UI is at `/swagger` and the OpenAPI document at `/openapi/v1.json`. Both are enabled only in the `Development` and `School` environments.
 

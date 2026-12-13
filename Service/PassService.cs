@@ -9,9 +9,11 @@ namespace Service
     {
         public int Post(string pass)
         {
-            int res= Zxcvbn.Core.EvaluatePassword(pass).Score;
-            return res;
+            // zxcvbn throws on an empty string; an empty password is simply the weakest score
+            if (string.IsNullOrEmpty(pass))
+                return 0;
 
+            return Zxcvbn.Core.EvaluatePassword(pass).Score;
         }
     }
 }
