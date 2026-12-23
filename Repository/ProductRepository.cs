@@ -14,6 +14,7 @@ namespace Repository
         {
             _dbContext = dbContext;
         }
+        //The assignment asks the product search to be paged: use Skip and Take, and return the total count with CountAsync
         public async Task<IEnumerable<Product>> Get(string? name,string? desc,int? minPrice,int? maxPrice,int?[] categoryIds)
         {
             return await _dbContext.Products.Where(Product =>
